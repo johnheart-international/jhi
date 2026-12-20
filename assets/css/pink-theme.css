@@ -1,1188 +1,509 @@
-.sparkle-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    
-    /* Higher than your z-index 1 images, ensuring they dance smoothly in front of them */
-    z-index: 9999; 
-    
-    /* CRITICAL: Allows clicks/taps to pass right through the sparkles to your links below */
-    pointer-events: none; 
-  }
-  
+/* ========================================================================== 
+   STAY SNATCHED x JOHN HEART INTERNATIONAL
+   Shared foundation: charcoal / black / white + signature hot pink
+   ========================================================================== */
+   :root {
+    --ss-bg: #101014;
+    --ss-bg-soft: #17171d;
+    --ss-panel: rgba(255, 255, 255, 0.055);
+    --ss-white: #ffffff;
+    --ss-muted: rgba(255, 255, 255, 0.76);
+    --ss-pink: #ff0f87;
+    --ss-pink-light: #ff8ac5;
+    --ss-pink-soft: #ffc2e1;
+    --ss-border: rgba(255, 255, 255, 0.14);
+    --ss-pink-border: rgba(255, 15, 135, 0.42);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
+    min-height: 100vh;
     overflow-x: hidden;
-
     font-family: 'Poppins', sans-serif;
-
+    color: var(--ss-white);
+    background: var(--ss-bg);
     cursor: none;
-
-    background: #ff0f87;
 }
 
-.sparkle{
-
-    position:fixed;
-
-    left:0;
-    top:0;
-
-    color:#ffe9f5;
-
-    pointer-events:none;
-
-    z-index:1;
-
-    will-change:transform;
-
-    filter:drop-shadow(0 0 8px rgba(255,255,255,.8));
-
-}
-
-
-/* HERO BACKGROUND */
-.hero{
-    min-height:100vh;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    text-align:center;
-
-    position:relative;
-    overflow:hidden;
-
-    background:
-        radial-gradient(
-            circle at top,
-            #ffb3dc 0%,
-            #ff6bb5 35%,
-            #ff1493 70%,
-            #ff0f87 100%
-        );
-}
-
-.hero::after{
-
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  right:0;
-  bottom:0;
-
-  height:180px;
-
-  pointer-events:none;
-
-  background:linear-gradient(
-      to bottom,
-      rgba(255,15,135,0),
-      #ff0f87
-  );
-
-}
-
-/* HERO HEADLINE */
-.hero h1{
-
-    font-family:'Bebas Neue',sans-serif;
-
-    font-size:7rem;
-
-    line-height:.9;
-
-    color:white;
-
-    margin:.2em 0;
-
-}
-
-/* CHROME ANIMATION ON SNATCHED */
-.hero h1 span{
-
-    background: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        #ffe3f2 30%,
-        #ffffff 50%,
-        #ffd2ea 70%,
-        #ffffff 100%
-    );
-
-    background-size:300%;
-
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-
-    animation:shine 7s linear infinite;
-
-}
-
-/* MAKE SNATCHED SHIMMER */
-@keyframes shine{
-
-    from{
-        background-position:300%;
-    }
-
-    to{
-        background-position:-300%;
-    }
-
-}
-
-/* PARAGRAPH */
-.hero p{
-
-    color:white;
-
-    font-size:1.2rem;
-
-    max-width:500px;
-
-    margin:auto;
-
-}
-
-/* TAGLINE */
-.tagline{
-
-    color:white;
-
-    letter-spacing:3px;
-
-    font-size:.85rem;
-
-}
-
-/* BACK TO JOHN HEART INTERNATIONAL HOMEPAGE */
-.home-button{
-
+/* Decorative layer stays behind content and never blocks links/buttons. */
+.sparkle-container {
     position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+.sparkle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--ss-pink-soft);
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 7px rgba(255, 15, 135, .45));
+}
 
-    top: 30px;
-    right: 30px;
-
+/* HERO */
+.hero {
+    min-height: 100vh;
     display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 110px 24px 80px;
+    background:
+        radial-gradient(ellipse at 50% 18%, rgba(255, 15, 135, .25), transparent 42%),
+        radial-gradient(ellipse at 85% 75%, rgba(255, 15, 135, .10), transparent 35%),
+        linear-gradient(145deg, #09090c 0%, #17131a 52%, #0d0d11 100%);
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 180px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--ss-bg));
+}
+.hero-card {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 820px);
+    padding: clamp(38px, 7vw, 76px);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 28px 80px rgba(0,0,0,.38), 0 0 55px rgba(255,15,135,.10);
+}
+.hero-content { animation: fadeUp 1s ease both; }
+.tagline {
+    color: var(--ss-pink-light);
+    letter-spacing: 3px;
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.hero h1 {
+    margin: .22em 0;
+    color: var(--ss-white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.6rem, 12vw, 7.5rem);
+    line-height: .88;
+    letter-spacing: 1px;
+}
+.hero h1 span {
+    display: block;
+    background: linear-gradient(100deg, #fff 0%, #ffb5dc 28%, var(--ss-pink) 52%, #fff 76%, #ff8ac5 100%);
+    background-size: 260% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 7s linear infinite;
+}
+.hero p {
+    max-width: 500px;
+    margin: 24px auto 30px;
+    color: var(--ss-muted);
+    font-size: 1.08rem;
+    line-height: 1.9;
+    letter-spacing: .04em;
+}
+.home-button {
+    position: fixed;
+    top: 26px;
+    right: 28px;
+    z-index: 100;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-
-    padding: 12px 22px;
-
+    padding: 11px 19px;
+    border: 1px solid rgba(255,255,255,.25);
     border-radius: 999px;
-
+    color: #fff;
+    background: rgba(15,15,19,.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     text-decoration: none;
-
-    font-family: 'Poppins', sans-serif;
+    font-size: .88rem;
     font-weight: 600;
-    font-size: .95rem;
-
-    color: #ffffff;
-
-    background: rgba(255,255,255,.18);
-
-    backdrop-filter: blur(16px);
-
-    border: 1px solid rgba(255,255,255,.35);
-
-    box-shadow:
-        0 10px 30px rgba(255,20,147,.18);
-
-    transition: all .3s ease;
-
-    z-index: 9990;
+    transition: transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
 }
-.home-button:hover{
-
+.home-button::before { content: "✦"; color: var(--ss-pink-light); transition: transform .35s ease; }
+.home-button:hover {
     transform: translateY(-3px);
-
-    background: rgba(255,255,255,.28);
-
-    box-shadow:
-        0 18px 40px rgba(255,20,147,.35);
-
+    border-color: var(--ss-pink);
+    background: rgba(255,15,135,.13);
+    box-shadow: 0 10px 28px rgba(255,15,135,.16);
 }
-.home-button::before{
-
-    content:"✦";
-
-    margin-right:8px;
-
-    color:#ffd6ef;
-
-    transition:.35s ease;
-
-}
-
-.home-button:hover::before{
-
-    transform: rotate(180deg) scale(1.2);
-
-}
-
-
-/* SHOP BUTTON */
-.hero-button{
+.home-button:hover::before { transform: rotate(180deg) scale(1.15); }
+.hero-button {
     position: relative;
-    overflow: hidden;
-
-    background: linear-gradient(
-        135deg,
-        #ffffff,
-        #ffe4f2
-    );
-
-    color: #ff1493;
-
-    font-weight: 700;
-
-    letter-spacing: .75px;
-
-    transition: all .5s ease;
-
-    padding: 8px 12px; /* PILL-SHAPED BUTTON */
-
-    border-radius: 8888px;
-
-    border: none;
     display: inline-block;
+    overflow: hidden;
+    padding: 13px 25px;
+    border: 1px solid var(--ss-pink);
+    border-radius: 999px;
+    color: #fff;
+    background: var(--ss-pink);
     text-decoration: none;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .7px;
+    box-shadow: 0 9px 28px rgba(255,15,135,.22);
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
     cursor: inherit;
 }
-
-/* SHOP COLLECTION BUTTON */
-.hero-button::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:0;
-
-    left:-120%;
-
-    width:60%;
-
-    height:100%;
-
-    background:
-
-    linear-gradient(
-
-        transparent,
-
-        rgba(255,255,255,.8),
-
-        transparent
-
-    );
-
-    transform:skewX(-20deg);
-
-}
-/* SHOP BUTTON HOVER*/
-.hero-button:hover{
-    transform: translateY(-5px) scale(1.03);
-
-    box-shadow:
-        0 15px 35px rgba(255,20,147,.35);
-}
-
-/* SHOP BUTTON ANIMATION */
-@keyframes buttonShine{
-
-    to{
-
-        left:170%;
-
-    }
-
-}
-
-/* HOVER EFFECT */
-.hero-button:hover{
-
-    transform:translateY(-6px);
-
-    box-shadow:0 20px 35px rgba(0,0,0,.18);
-
-}
-
-/* MAKE THE TITLE ANMIATE IN */
-.hero-content{
-
-    animation:fadeUp 1s ease;
-
-}
-
-@keyframes fadeUp{
-
-    from{
-
-        opacity:0;
-        transform:translateY(60px);
-
-    }
-
-    to{
-
-        opacity:1;
-        transform:translateY(0);
-
-    }
-
-}
-
-/* BLOBS */
-.blob{
-
-    position:absolute;
-
-    z-index: 2;
-
-    border-radius:50%;
-
-    filter:blur(50px);
-
-    opacity:.35;
-
-    animation:floatBlob 12s ease-in-out infinite;
-
-}
-
-/* ANIMATION */
-@keyframes floatBlob{
-
-    0%{
-        transform:translateY(0) scale(1);
-    }
-
-    50%{
-        transform:translateY(-40px) scale(1.08);
-    }
-
-    100%{
-        transform:translateY(0) scale(1);
-    }
-
-} 
-
-.hero-card{
-    z-index: 3;
-    position: relative;
-    background: rgba(255,255,255,.22);
-    backdrop-filter: blur(25px);
-
-    border: 1px solid rgba(255,255,255,.4);
-
-    border-radius: 35px;
-
-    padding: 70px;
-
-    max-width: 700px;
-
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.18),
-        0 0 80px rgba(255,255,255,.12);
-}
-
-/* SCROLL INDICATOR */
-
-.scroll-indicator{
-    margin-top:40px;
-
-    color:rgba(255,255,255,.8);
-
-    font-size:.9rem;
-
-    animation:bounce 2s infinite;
-}
-
-@keyframes bounce{
-
-    0%,100%{
-        transform:translateY(0);
-    }
-
-    50%{
-        transform:translateY(8px);
-    }
-
-}
-
-/* CUSTOM STAR CURSOR */
-
-#cursor-star {
-    position: fixed;
+.hero-button::before {
+    content: "";
+    position: absolute;
     top: 0;
-    left: 0;
-
-    font-size: 24px;
-
-    pointer-events: none;
-
-    z-index: 99999;
-
-    transform: translate(-100px, -100px);
-
-    filter: drop-shadow(0 0 10px #ff1493);
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg);
+}
+.hero-button:hover {
+    transform: translateY(-4px);
+    background: #e90075;
+    box-shadow: 0 15px 36px rgba(255,15,135,.34);
+}
+.hero-button:hover::before { animation: buttonShine .8s ease; }
+.scroll-indicator {
+    margin-top: 38px;
+    color: rgba(255,255,255,.62);
+    font-size: .82rem;
+    letter-spacing: .06em;
+    animation: bounce 2s infinite;
 }
 
-h1 {
-    color: white;
-    text-align: center;
-    margin-top: 100px;
-    font-family: Arial, sans-serif;
+/* BRAND INTRO + PRODUCT SHOWCASE */
+.brand-section-wrapper {
+    width: 100%;
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(255,15,135,.10), transparent 34%),
+        linear-gradient(180deg, #101014 0%, #151219 52%, #101014 100%);
 }
-
-/* ==========================================================================
-   STAY SNATCHED MEDIA SECTION
-   ========================================================================== */
-
-/* Main Container Layout */
-/* ==========================================================================
-   STAY SNATCHED BRAND & MEDIA SECTION
-   ========================================================================== */
-
-/* Main Container Layout */
-  /* 1. The Wrapper: Stretches edge-to-edge across the monitor screen */
-  .brand-section-wrapper{
-    background:linear-gradient(
-        to bottom,
-        #ff0f87 0%,
-        #ff087f 100%
-    );
-}
-
-  /* Sets the layout section wrapper background color to match your header */
 .brand-section {
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 80px 20px;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 80px;
-    
-    /* Matches the background look of your hero header portion */
-    background:transparent; 
-    
-    position: relative;
-    z-index: 1; /* Keeps the container layered beneath the fixed sparkles */
-  }
-  
-/* Soft Pastel Pink Glassmorphism Box */
+    gap: clamp(58px, 8vw, 92px);
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: clamp(55px, 8vw, 100px) 24px;
+    background: transparent;
+}
 .media-box.transparent-glass {
     display: flex;
     align-items: center;
-    gap: 40px;
-    
-    /* Swapped hot pink for a soft, creamy white-pink hue that softens the overall card backdrop */
-    background: rgba(255, 240, 245, 0.25); 
-    backdrop-filter: blur(12px); /* Higher blur matches the smooth glassmorphism style */
-    -webkit-backdrop-filter: blur(12px);
-    
-    /* Uses a very delicate soft pink border to tie it neatly into your page colors */
-    border: 1px solid rgba(255, 182, 193, 0.4); 
-    border-radius: 24px;
-    padding: 40px;
-    
-    /* A lighter shadow prevents the hot pink from overpowering the canvas */
-    box-shadow: 0 8px 32px rgba(255, 182, 193, 0.1);
-    transition: transform 0.3s ease, border-color 0.3s ease;
-    
-    position: relative;
-    z-index: 1; 
-  }
-  
-  /* Hover modification for subtle interaction */
-  .media-box.transparent-glass:hover {
+    gap: clamp(28px, 4vw, 52px);
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--ss-border);
+    border-radius: 25px;
+    background: linear-gradient(125deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 55px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04);
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.media-box.transparent-glass:hover {
     transform: translateY(-4px);
-    border-color: rgba(255, 182, 193, 0.7); /* Slightly sharpens the soft pink border on hover */
-  }
-  
-  
-  /* Image Frame */
-  .media-img-wrapper {
+    border-color: var(--ss-pink-border);
+    box-shadow: 0 22px 60px rgba(0,0,0,.28), 0 0 30px rgba(255,15,135,.07);
+}
+.media-img-wrapper {
     flex: 1;
-    min-width: 300px;
-    height: 450px;
+    min-width: 0;
+    height: clamp(300px, 35vw, 450px);
     overflow: hidden;
-    border-radius: 16px;
-  }
-  
-  .media-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-  
-  .media-box:hover .media-img {
-    transform: scale(1.02);
-  }
-  
-  /* Typography elements */
-  .media-content {
-    flex: 1.2;
-  }
-  
-  .media-title {
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 17px;
+}
+.media-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.media-box:hover .media-img { transform: scale(1.025); }
+.media-content { flex: 1.2; }
+.media-title, .showcase-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.2rem;
-    letter-spacing: 2px;
-    margin: 0 0 16px 0;
-    line-height: 1;
-    color: #ffffff; /* Swapped to white to blend better with deep pink themes */
-  }
-  
-  .media-title span {
-    color: #ff69b4;
-    display: block;
-  }
-  
-  .media-text {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 300;
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.85); /* Slightly muted text for visual contrast */
-    margin: 0 0 24px 0;
-  }
-  
-  .media-link {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #ffffff;
-    display: inline-block;
-    position: relative;
-    transition: color 0.3s ease;
-  }
-  
-  .media-link::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    bottom: -4px;
-    left: 0;
-    background-color: #ff69b4;
-    transform-origin: bottom right;
-    transition: transform 0.25s ease-out;
-  }
-  
-  .media-link:hover {
-    color: #ff69b4;
-  }
-  
-  .media-link:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-  }
-  
-  
-  /* ==========================================================================
-     2. BRAND IMAGES GRID LAYOUT
-     ========================================================================== */
-  .brand-showcase{
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-bottom: 80px;
-  gap:30px;
-
-  background:transparent;
-  
-  }
-  
-  .showcase-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2.2rem;
-    letter-spacing: 3px;
-    color: #ffffff;
-    text-transform: uppercase;
-    margin: 0;
-  }
-  
-  .brand-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3-column layout for desktop views */
-    gap: 20px;
-    width: 100%;
-  }
-
-
-/* Replace your .grid-item wrapper code with this */
-.grid-item {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    background: transparent;
-    z-index: 1;
-    
-    /* Bubbly Squircle Edge Path */
-    border-radius: 40% 40% 40% 40% / 40% 40% 40% 40%;
-    overflow: hidden;
-    border: 1px solid rgba(255, 182, 193, 0.4);
-    
-    /* Retains your glowing shadow effects */
-    filter: drop-shadow(0 0 15px rgba(255, 182, 193, 0.5));
-    transition: border-color 0.4s ease;
-  }
-  
-  /* Kept your fun springy bounce interaction intact! */
-  .grid-item:hover {
-    animation: bubbleBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    border-color: rgba(255, 105, 180, 0.7);
-    filter: drop-shadow(0 0 25px rgba(255, 182, 193, 0.85));
-  }
-  
-
-  
-  /* Define the spring scale keyframes */
-  @keyframes bubbleBounce {
-    0% {
-      transform: scale(1);
-    }
-    30% {
-      transform: scale(1.12); /* Overshoots slightly past its max size */
-    }
-    60% {
-      transform: scale(1.05); /* Drops down slightly below the overshoot */
-    }
-    100% {
-      transform: scale(1.08); /* Settles cleanly at a happy, popped-out size */
-    }
-  }
-  
-  
-  /* The actual image wrapper where the smooth bubble mask is applied */
-  .grid-img-wrapper {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    
-    /* Points to the invisible SVG bubble star layout path we added to the HTML */
-    clip-path: url(#bubble-star);
-    -webkit-clip-path: url(#bubble-star);
-  }
-  
-  .grid-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-  
-  /* The image zoom animation still tracks smoothly within the round bubble mask */
-  .grid-item:hover .grid-img {
-    transform: scale(1.1);
-  }
-  
-  
-  
-  
-  /* ==========================================================================
-     RESPONSIVE DESIGN (TABLETS & MOBILE)
-     ========================================================================== */
-  @media (max-width: 992px) {
-    .brand-grid {
-      grid-template-columns: repeat(2, 1fr); /* Splits into a 2x2 layout on mobile tablets */
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .brand-section {
-      padding: 40px 15px;
-      gap: 50px;
-    }
-  
-    .media-box.transparent-glass {
-      flex-direction: column;
-      padding: 24px;
-      gap: 24px;
-    }
-  
-    .media-img-wrapper {
-      width: 100%;
-      height: 350px;
-      min-width: 100%;
-    }
-  
-    .media-title {
-      font-size: 2.5rem;
-    }
-  
-    .brand-grid {
-      grid-template-columns: 1fr; /* Single stacked image list on phones */
-      gap: 16px;
-    }
-  }
-  
-  /* SHE'S HERE STYLIZING */
-  /* ==========================================================================
-   CUTE FLOATING & SPARKLE HEADLINE
-   ========================================================================== */
-
-.cute-floating-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 3.2rem;
-    letter-spacing: 3px;
-    color: #ffffff;
-    text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
+    color: #fff;
+}
+.media-title {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 12px;
-    
-    /* Applies a soft, bouncy floating wave animation */
+    margin: 0 0 18px;
+    font-size: clamp(2.6rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px rgba(255,15,135,.22);
     animation: cuteFloat 4s ease-in-out infinite;
-  }
-  
-  /* The Sparkle Stars Style & Animation */
-  .spinning-star {
+}
+.spinning-star {
     display: inline-block;
-    
-    /* Shrinks the base size of the font character */
-    font-size: 0.35em; 
-    
-    /* Slightly aligns it vertically so it balances nicely with the uppercase text height */
-    vertical-align: middle; 
-    
-    color: #ffc2e1;
-    text-shadow: 0 0 10px rgba(255, 180, 217, 0.8);
+    color: var(--ss-pink-light);
+    font-size: .38em;
+    text-shadow: 0 0 12px rgba(255,138,197,.65);
     animation: starSpin 5s linear infinite;
-  }
+}
+.spinning-star.delayed { animation-delay: .5s; }
+.media-text {
+    margin: 0 0 24px;
+    color: var(--ss-muted);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.85;
+}
+.media-link {
+    position: relative;
+    display: inline-block;
+    color: var(--ss-pink-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color .3s ease;
+}
+.media-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 2px;
+    background: var(--ss-pink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+.media-link:hover { color: #fff; }
+.media-link:hover::after { transform: scaleX(1); transform-origin: left; }
+.brand-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 10px;
+    background: transparent;
+}
+.showcase-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: 3px;
+}
+.showcase-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 12px auto 0;
+    border-radius: 5px;
+    background: var(--ss-pink);
+    box-shadow: 0 0 15px rgba(255,15,135,.55);
+}
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+    width: 100%;
+}
+.grid-item {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(255,15,135,.36);
+    border-radius: 40% 40% 40% 40% / 40% 40% 40% 40%;
+    background: var(--ss-bg-soft);
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.25));
+    transition: transform .4s cubic-bezier(.175,.885,.32,1.275), border-color .35s ease, filter .35s ease;
+}
+.grid-item:hover {
+    transform: scale(1.045);
+    border-color: rgba(255,15,135,.8);
+    filter: drop-shadow(0 10px 24px rgba(255,15,135,.20));
+}
+.grid-img-wrapper { width: 100%; height: 100%; overflow: hidden; }
+.grid-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.grid-item:hover .grid-img { transform: scale(1.07); }
 
-  /* Updates the spin animation scale values so the star doesn't puff up too large mid-spin */
-@keyframes starSpin {
-    0% {
-      transform: scale(1) rotate(0deg);
+/* FOOTER */
+.snatched-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 8% 28px;
+    color: #fff;
+    background: #09090c;
+    border-top: 1px solid rgba(255,15,135,.28);
+}
+.snatched-footer::before {
+    content: "";
+    position: absolute;
+    top: -330px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: var(--ss-pink);
+    filter: blur(135px);
+    opacity: .12;
+    pointer-events: none;
+}
+.footer-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-brand { max-width: 400px; }
+.footer-star {
+    display: inline-block;
+    color: var(--ss-pink-light);
+    font-size: 1.4rem;
+    animation: starSpin 5s linear infinite;
+}
+.footer-brand h2 {
+    margin: 8px 0;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 4px;
+}
+.footer-social { text-align: right; }
+.social-label {
+    margin: 0 0 22px;
+    color: var(--ss-pink-light);
+    font-size: .75rem;
+    letter-spacing: 3px;
+}
+.social-links { display: flex; justify-content: flex-end; }
+.social-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color .3s ease, transform .3s ease;
+}
+.social-link::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ss-pink-light);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+.instagram-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid currentColor;
+    border-radius: 7px;
+    transition: transform .35s ease, color .3s ease;
+}
+.social-arrow { color: var(--ss-pink-light); transition: transform .3s ease; }
+.social-link:hover { color: var(--ss-pink-light); transform: translateY(-3px); }
+.social-link:hover::after { transform: scaleX(1); transform-origin: left; }
+.social-link:hover .instagram-icon { transform: rotate(-8deg) scale(1.08); }
+.social-link:hover .social-arrow { transform: translateX(5px); }
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 65px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    color: rgba(255,255,255,.48);
+    font-size: .75rem;
+}
+
+/* CUSTOM CURSOR */
+#cursor-star {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    font-size: 23px;
+    line-height: 1;
+    filter: drop-shadow(0 0 9px rgba(255,15,135,.65));
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform;
+}
+
+/* ANIMATIONS */
+@keyframes shine { from { background-position: 260% center; } to { background-position: -260% center; } }
+@keyframes buttonShine { to { left: 170%; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(35px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+@keyframes cuteFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes starSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .media-box.transparent-glass { gap: 28px; }
+}
+@media (max-width: 700px) {
+    body { cursor: auto; }
+    #cursor-star { display: none; }
+    .hero { min-height: 92vh; padding: 100px 18px 65px; }
+    .home-button { top: 16px; right: 16px; padding: 9px 14px; font-size: .78rem; }
+    .hero-card { border-radius: 24px; }
+    .hero p { font-size: .98rem; }
+    .brand-section { padding: 48px 17px; gap: 58px; }
+    .media-box.transparent-glass { flex-direction: column; align-items: stretch; padding: 20px; gap: 25px; }
+    .media-img-wrapper { width: 100%; height: 340px; }
+    .media-content { width: 100%; }
+    .brand-grid { grid-template-columns: 1fr; gap: 20px; max-width: 480px; }
+    .footer-content { flex-direction: column; gap: 38px; }
+    .footer-social { text-align: left; }
+    .social-links { justify-content: flex-start; }
+    .footer-brand h2 { font-size: 2.8rem; }
+    .footer-bottom { margin-top: 48px; flex-direction: column; gap: 10px; }
+}
+@media (max-width: 380px) {
+    .hero h1 { font-size: 4.2rem; }
+    .media-img-wrapper { height: 290px; }
+}
+@media (hover: none), (pointer: coarse) {
+    body { cursor: auto; }
+    #cursor-star { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
-    50% {
-      transform: scale(1.1) rotate(180deg); /* Much gentler pulse size */
-    }
-    100% {
-      transform: scale(1) rotate(360deg);
-    }
-  }
-  
-  /* Delays the second star slightly so they don't look completely rigid and robotic */
-  .spinning-star.delayed {
-    animation-delay: 0.5s;
-  }
-  
-  
-  /* ==========================================================================
-     ANIMATION TIMELINES (KEYFRAMES)
-     ========================================================================== */
-  
-  /* Gentle bubble floating motion for the whole title */
-  @keyframes cuteFloat {
-    0% {
-      transform: translateY(0px);
-      text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
-    }
-    50% {
-      transform: translateY(-8px); /* Rises up elegantly */
-      text-shadow: 0 0 18px rgba(255, 105, 180, 0.9), 0 0 30px rgba(255, 182, 193, 0.4); /* Glow expands at peak height */
-    }
-    100% {
-      transform: translateY(0px);
-      text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
-    }
-  }
-  
-  /* Continuous 360-degree rotation for the custom stars */
-  @keyframes starSpin {
-    0% {
-      transform: scale(1) rotate(0deg);
-    }
-    50% {
-      transform: scale(1.25) rotate(180deg); /* Pulsates slightly larger mid-spin */
-    }
-    100% {
-      transform: scale(1) rotate(360deg);
-    }
-  }
-
-/* ==========================================================================
-   STAY SNATCHED FOOTER
-   ========================================================================== */
-
-   .snatched-footer{
-
-    background:#b80063;
-
-    color:white;
-
-    padding:80px 8% 30px;
-
-    position:relative;
-
-    overflow:hidden;
-
 }
-
-
-/* Subtle glow behind footer */
-
-.snatched-footer::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:500px;
-    height:500px;
-
-    top:-300px;
-    right:-150px;
-
-    background:#ff1493;
-
-    border-radius:50%;
-
-    filter:blur(120px);
-
-    opacity:.25;
-
-    pointer-events:none;
-
-}
-
-
-/* Main footer layout */
-
-.footer-content{
-
-    max-width:1200px;
-
-    margin:0 auto;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:flex-start;
-
-    gap:60px;
-
-    position:relative;
-
-    z-index:2;
-
-}
-
-
-/* Brand */
-
-.footer-brand{
-
-    max-width:400px;
-
-}
-
-.footer-star{
-
-    display:inline-block;
-
-    font-size:1.4rem;
-
-    color:#ffc2e1;
-
-    animation:footerStarSpin 5s linear infinite;
-
-}
-
-.footer-brand h2{
-
-    font-family:'Bebas Neue',sans-serif;
-
-    font-size:3.5rem;
-
-    letter-spacing:4px;
-
-    margin:8px 0;
-
-    color:white;
-
-}
-
-.footer-brand p{
-
-    margin:0;
-
-    color:rgba(255,255,255,.7);
-
-    font-size:.95rem;
-
-}
-
-
-/* Social section */
-
-.footer-social{
-
-    text-align:right;
-
-}
-
-.social-label{
-
-    font-size:.75rem;
-
-    letter-spacing:3px;
-
-    color:#ffc2e1;
-
-    margin:0 0 22px;
-
-}
-
-.social-links{
-
-    display:flex;
-
-    justify-content:flex-end;
-
-}
-
-.social-link{
-
-  display:flex;
-
-  align-items:center;
-
-  gap:10px;
-
-  color:#ffffff;
-
-  text-decoration:none;
-
-  font-family:'Poppins',sans-serif;
-
-  font-size:1rem;
-
-  font-weight:600;
-
-  position:relative;
-
-  transition:
-      color .3s ease,
-      transform .3s ease;
-
-}
-
-
-/* Underline animation */
-
-.social-link::after{
-
-    content:"";
-
-    position:absolute;
-
-    left:0;
-    bottom:-6px;
-
-    width:100%;
-    height:2px;
-
-    background:#ffc2e1;
-
-    transform:scaleX(0);
-
-    transform-origin:right;
-
-    transition:transform .3s ease;
-
-}
-
-/* INSTAGRAM ICON */
-
-.instagram-icon{
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  width:20px;
-
-  height:20px;
-
-  border:1.5px solid #ffffff;
-
-  border-radius:8px;
-
-  font-size:22px;
-
-  line-height:1;
-
-  transition:
-      transform .35s ease,
-      border-color .3s ease;
-
-}
-
-
-/* ARROW */
-
-.social-arrow{
-
-  color:#ffc2e1;
-
-  transition:
-      transform .3s ease;
-
-}
-
-
-/* HOVER */
-
-.social-link:hover{
-
-  color:#ffc2e1;
-
-  transform:translateY(-4px);
-
-}
-
-
-.social-link:hover .instagram-icon{
-
-  transform:rotate(-8deg) scale(1.1);
-
-  border-color:#ffc2e1;
-
-}
-
-
-.social-link:hover .social-arrow{
-
-  transform:translateX(5px);
-
-}
-
-
-/* Footer bottom */
-
-.footer-bottom{
-
-    max-width:1200px;
-
-    margin:70px auto 0;
-
-    padding-top:25px;
-
-    border-top:1px solid rgba(255,255,255,.18);
-
-    display:flex;
-
-    justify-content:space-between;
-
-    gap:20px;
-
-    font-size:.75rem;
-
-    color:rgba(255,255,255,.5);
-
-}
-
-
-/* Star animation */
-
-@keyframes footerStarSpin{
-
-    from{
-        transform:rotate(0deg);
-    }
-
-    to{
-        transform:rotate(360deg);
-    }
-
-}
-
-
-/* ==========================================================================
-   FOOTER RESPONSIVE
-   ========================================================================== */
-
-@media (max-width:768px){
-
-    .snatched-footer{
-
-        padding:60px 25px 25px;
-
-    }
-
-    .footer-content{
-
-        flex-direction:column;
-
-        gap:45px;
-
-    }
-
-    .footer-social{
-
-        text-align:left;
-
-    }
-
-    .social-link{
-      color:white;
-  
-      text-decoration:none;
-  
-      font-weight:600;
-  
-      font-size:1rem;
-  
-      position:relative;
-  
-      transition:
-          transform .3s ease,
-          color .3s ease;
-  }
-  
-  .social-link:hover{
-  
-      color:#ffc2e1;
-  
-      transform:translateY(-4px);
-  
-  }
-
-    .footer-brand h2{
-
-        font-size:2.8rem;
-
-    }
-
-    .footer-bottom{
-
-        margin-top:100px;
-
-        flex-direction:column;
-
-        gap:10px;
-
-    }
-
-}
-  
