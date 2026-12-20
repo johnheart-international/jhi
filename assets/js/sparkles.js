@@ -1,72 +1,67 @@
-console.log("Sparkles loaded!");
+/* Subtle floating Stay Snatched sparkles. */
+(() => {
+    const container = document.querySelector('.sparkle-container');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-const sparkleContainer = document.querySelector(".sparkle-container");
+    if (!container || reducedMotion) return;
 
-const icons = ["✨", "⭐", "✦", "💖"];
+    const icons = ['✦', '✧', '✨', '♡'];
+    const sparkleCount = coarsePointer ? 7 : 12;
+    const sparkles = [];
+    let frameId = null;
 
-const sparkles = [];
+    for (let index = 0; index < sparkleCount; index += 1) {
+        const element = document.createElement('span');
+        element.className = 'sparkle';
+        element.textContent = icons[Math.floor(Math.random() * icons.length)];
+        element.setAttribute('aria-hidden', 'true');
 
-for (let i = 0; i < 15; i++) {
+        const data = {
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            speed: 0.18 + Math.random() * 0.42,
+            rotation: Math.random() * 360,
+            rotationSpeed: -0.22 + Math.random() * 0.44,
+            size: 10 + Math.random() * 12,
+            opacity: 0.16 + Math.random() * 0.28
+        };
 
-    const sparkle = document.createElement("span");
+        element.style.fontSize = `${data.size}px`;
+        element.style.opacity = data.opacity;
+        container.appendChild(element);
+        sparkles.push({ element, data });
+    }
 
-    sparkle.className = "sparkle";
+    function animateSparkles() {
+        const time = performance.now() * 0.001;
 
-    sparkle.textContent =
-        icons[Math.floor(Math.random() * icons.length)];
+        sparkles.forEach(({ element, data }) => {
+            data.y -= data.speed;
+            data.rotation += data.rotationSpeed;
 
-    const data = {
+            if (data.y < -35) {
+                data.y = window.innerHeight + 35;
+                data.x = Math.random() * window.innerWidth;
+            }
 
-        x: Math.random() * window.innerWidth,
+            const scale = 0.92 + Math.sin(time * 1.4 + data.x) * 0.08;
+            element.style.transform = `translate3d(${data.x}px, ${data.y}px, 0) rotate(${data.rotation}deg) scale(${scale})`;
+        });
 
-        y: Math.random() * window.innerHeight,
+        frameId = window.requestAnimationFrame(animateSparkles);
+    }
 
-        speed: 0.3 + Math.random() * 0.8,
+    animateSparkles();
 
-        rotation: Math.random() * 360,
+    window.addEventListener('resize', () => {
+        sparkles.forEach(({ data }) => {
+            data.x = Math.min(data.x, window.innerWidth);
+            data.y = Math.min(data.y, window.innerHeight);
+        });
+    }, { passive: true });
 
-        rotationSpeed: -0.4 + Math.random() * 0.8,
-
-        size: 12 + Math.random() * 18
-
-    };
-
-    sparkle.style.fontSize = `${data.size}px`;
-
-    sparkle.style.opacity = 0.3 + Math.random() * 0.6;
-
-    sparkleContainer.appendChild(sparkle);
-
-    sparkles.push({ element: sparkle, data });
-
-}
-
-function animateSparkles() {
-
-    const time = Date.now() * 0.002;
-
-    sparkles.forEach(({ element, data }) => {
-
-        data.y -= data.speed;
-        data.rotation += data.rotationSpeed;
-
-        if (data.y < -50) {
-            data.y = window.innerHeight + 50;
-            data.x = Math.random() * window.innerWidth;
-        }
-
-        const scale =
-            0.9 + Math.sin(time + data.x) * 0.15;
-
-        element.style.transform =
-            `translate(${data.x}px, ${data.y}px)
-             rotate(${data.rotation}deg)
-             scale(${scale})`;
-
-    });
-
-    requestAnimationFrame(animateSparkles);
-
-}
-
-animateSparkles();
+    window.addEventListener('pagehide', () => {
+        if (frameId !== null) window.cancelAnimationFrame(frameId);
+    }, { once: true });
+})();
